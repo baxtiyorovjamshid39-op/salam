@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>MangaStyle Do'kon - 1900-yillar Manga Kiyimlari</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=RocknRoll+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.1/css/lightgallery-bundle.min.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👘</text></svg>">
+</head>
+<body>
+    <!-- Yuklash animatsiyasi -->
+    <div class="loading-screen" id="loading-screen">
+        <div class="loading-content">
+            <div class="loading-character">
+                <div class="loading-eyes">
+                    <div class="loading-eye"></div>
+                    <div class="loading-eye"></div>
+                </div>
+            </div>
+            <div class="loading-text">YUKLANMOQDA...</div>
+            <div class="loading-progress">
+                <div class="loading-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Manga sarlavhasi -->
+    <header class="manga-header">
+        <div class="speech-bubble">
+            <h1>MANGA STYLE <span class="manga-accent">VINTAGE</span></h1>
+            <p>1900-yillar manga uslubidagi barcha turdagi kiyimlar!</p>
+        </div>
+        
+        <div class="manga-character" id="main-character">
+            <div class="character-face">
+                <div class="manga-eyes">
+                    <div class="eye left-eye"></div>
+                    <div class="eye right-eye"></div>
+                </div>
+                <div class="manga-mouth"></div>
+            </div>
+            <div class="character-message" id="character-message">Salom! Men manga qahramoniman!</div>
+        </div>
+        
+        <!-- Banner rasmi -->
+        <div class="header-banner">
+            <div class="banner-image">
+                <img src="https://images.unsplash.com/photo-1558769132-cb1a40ed0ada?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Manga kiyimlar to'plami" loading="lazy">
+                <div class="banner-overlay">
+                    <h2>MANGA USLUBIDA BARCHA KIYIMLAR</h2>
+                    <p>Kurtka • Brük • Ko'ylak • Shapka • Sumka • Krasovki</p>
+                    <button class="banner-btn" id="explore-btn">HOZIR KO'RING <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigatsiya paneli -->
+    <nav class="manga-nav">
+        <div class="nav-toggle" id="nav-toggle">
+            <i class="fas fa-bars"></i>
+            <span>MENYU</span>
+        </div>
+        <ul id="nav-menu">
+            <li><a href="#" class="active" data-section="home"><i class="fas fa-home"></i> Bosh Sahifa</a></li>
+            <li><a href="#" data-section="men"><i class="fas fa-male"></i> Erkaklar</a></li>
+            <li><a href="#" data-section="women"><i class="fas fa-female"></i> Ayollar</a></li>
+            <li><a href="#" data-section="accessories"><i class="fas fa-tshirt"></i> Barcha Kiyimlar</a></li>
+            <li><a href="#" data-section="sale"><i class="fas fa-tag"></i> Chegirmalar</a></li>
+            <li><a href="#" data-section="cart" id="cart-link"><i class="fas fa-shopping-cart"></i> Savat (<span id="cart-count">0</span>)</a></li>
+        </ul>
+        
+        <!-- Qidiruv -->
+        <div class="search-box">
+            <input type="text" id="search-input" placeholder="Kiyim qidirish...">
+            <button id="search-btn"><i class="fas fa-search"></i></button>
+        </div>
+    </nav>
+
+    <!-- Asosiy kontent -->
+    <main class="manga-container">
+        <!-- Kategoriyalar -->
+        <section class="categories-section">
+            <div class="section-title">
+                <h2><i class="fas fa-th-large"></i> KATEGORIYALAR</h2>
+                <div class="manga-lines"></div>
+            </div>
+            
+            <div class="categories-grid">
+                <div class="category-card" data-category="men">
+                    <div class="category-icon">
+                        <i class="fas fa-male"></i>
+                    </div>
+                    <h3>ERKAKLAR</h3>
+                    <p>Kurtka, Brük, Ko'ylak, Krasovki</p>
+                    <div class="category-badge">12 mahsulot</div>
+                </div>
+                
+                <div class="category-card" data-category="women">
+                    <div class="category-icon">
+                        <i class="fas fa-female"></i>
+                    </div>
+                    <h3>AYOLLAR</h3>
+                    <p>Ko'ylak, Yubka, Kurtka, Krasovki</p>
+                    <div class="category-badge">10 mahsulot</div>
+                </div>
+                
+                <div class="category-card" data-category="jackets">
+                    <div class="category-icon">
+                        <i class="fas fa-vest"></i>
+                    </div>
+                    <h3>KURTKA</h3>
+                    <p>Manga uslubidagi kurtkalar</p>
+                    <div class="category-badge">8 mahsulot</div>
+                </div>
+                
+                <div class="category-card" data-category="pants">
+                    <div class="category-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <h3>BRÜK/SHIM</h3>
+                    <p>Manga uslubidagi shimlar</p>
+                    <div class="category-badge">6 mahsulot</div>
+                </div>
+                
+                <div class="category-card" data-category="shirts">
+                    <div class="category-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <h3>KO'YLAK</h3>
+                    <p>Manga uslubidagi ko'ylaklar</p>
+                    <div class="category-badge">15 mahsulot</div>
+                </div>
+                
+                <div class="category-card" data-category="shoes">
+                    <div class="category-icon">
+                        <i class="fas fa-shoe-prints"></i>
+                    </div>
+                    <h3>KRASOVKI</h3>
+                    <p>Manga uslubidagi krasovkilar</p>
+                    <div class="category-badge">9 mahsulot</div>
+                </div>
+                
+                <div class="category-card" data-category="hats">
+                    <div class="category-icon">
+                        <i class="fas fa-hat-cowboy"></i>
+                    </div>
+                    <h3>SHAPKA</h3>
+                    <p>Manga uslubidagi shapkalar</p>
+                    <div class="category-badge">7 mahsulot</div>
+                </div>
+                
+                <div class="category-card" data-category="bags">
+                    <div class="category-icon">
+                        <i class="fas fa-shopping-bag"></i>
+                    </div>
+                    <h3>SUMKA</h3>
+                    <p>Manga uslubidagi sumkalar</p>
+                    <div class="category-badge">5 mahsulot</div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Erkaklar kiyimlari -->
+        <section class="manga-section men-section" id="men-section">
+            <div class="section-title">
+                <h2><i class="fas fa-male"></i> ERKAKLAR KIYIMLARI</h2>
+                <div class="manga-lines"></div>
+            </div>
+            
+            <div class="products-grid" id="men-products">
+                <!-- Erkaklar kiyimlari JavaScript orqali yuklanadi -->
+            </div>
+            
+            <div class="section-footer">
+                <button class="manga-btn view-all-btn" data-category="men">BARCHA ERKAKLAR KIYIMLARI <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </section>
+        
+        <!-- Ayollar kiyimlari -->
+        <section class="manga-section women-section" id="women-section">
+            <div class="section-title">
+                <h2><i class="fas fa-female"></i> AYOLLAR KIYIMLARI</h2>
+                <div class="manga-lines"></div>
+            </div>
+            
+            <div class="products-grid" id="women-products">
+                <!-- Ayollar kiyimlari JavaScript orqali yuklanadi -->
+            </div>
+            
+            <div class="section-footer">
+                <button class="manga-btn view-all-btn" data-category="women">BARCHA AYOLLAR KIYIMLARI <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </section>
+        
+        <!-- Barcha kiyimlar -->
+        <section class="manga-section all-clothes-section" id="all-clothes-section">
+            <div class="section-title">
+                <h2><i class="fas fa-tshirt"></i> BARCHA KIYIM TURLARI</h2>
+                <div class="manga-lines"></div>
+            </div>
+            
+            <div class="clothes-filter">
+                <button class="filter-btn active" data-filter="all">Hammasi</button>
+                <button class="filter-btn" data-filter="jackets">Kurtka</button>
+                <button class="filter-btn" data-filter="pants">Brük/Shim</button>
+                <button class="filter-btn" data-filter="shirts">Ko'ylak</button>
+                <button class="filter-btn" data-filter="shoes">Krasovki</button>
+                <button class="filter-btn" data-filter="hats">Shapka</button>
+                <button class="filter-btn" data-filter="bags">Sumka</button>
+            </div>
+            
+            <div class="products-grid" id="all-products">
+                <!-- Barcha kiyimlar JavaScript orqali yuklanadi -->
+            </div>
+        </section>
+        
+        <!-- Chegirmalar -->
+        <section class="manga-section sale-section" id="sale-section">
+            <div class="section-title">
+                <h2><i class="fas fa-fire"></i> MANGA CHEGIRMALARI!</h2>
+                <div class="manga-lines"></div>
+            </div>
+            
+            <div class="sale-banner">
+                <div class="sale-text">
+                    <div class="sale-percent">30-70%</div>
+                    <div class="sale-desc">Manga uslubidagi kiyimlarda katta chegirmalar!</div>
+                </div>
+                <div class="sale-characters">
+                    <div class="character char1">CHEGIRMA!</div>
+                    <div class="character char2">SOTIB OLING!</div>
+                </div>
+            </div>
+            
+            <div class="products-grid" id="sale-products">
+                <!-- Chegirmali mahsulotlar JavaScript orqali yuklanadi -->
+            </div>
+        </section>
+        
+        <!-- Galereya -->
+        <section class="manga-section gallery-section">
+            <div class="section-title">
+                <h2><i class="fas fa-images"></i> KIYIMLAR GALEREYASI</h2>
+                <div class="manga-lines"></div>
+            </div>
+            
+            <div class="gallery-container">
+                <div class="gallery-item" data-category="men">
+                    <img src="https://images.unsplash.com/photo-1593032465732-fad679c6ac19?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Erkaklar kurtkasi" loading="lazy">
+                    <div class="gallery-overlay">
+                        <h3>Erkaklar Kurtkasi</h3>
+                        <p>Manga qahramon uslubi</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="women">
+                    <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Ayollar ko'ylagi" loading="lazy">
+                    <div class="gallery-overlay">
+                        <h3>Ayollar Ko'ylagi</h3>
+                        <p>Vintage manga dizayni</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="shoes">
+                    <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Manga krasovkisi" loading="lazy">
+                    <div class="gallery-overlay">
+                        <h3>Manga Krasovkisi</h3>
+                        <p>Qo'lda chizilgan naqsh</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="hats">
+                    <img src="https://images.unsplash.com/photo-1521369909029-2afed882baee?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Manga shapkasi" loading="lazy">
+                    <div class="gallery-overlay">
+                        <h3>Manga Shapkasi</h3>
+                        <p>Qahramon uslubi</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="bags">
+                    <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Manga sumkasi" loading="lazy">
+                    <div class="gallery-overlay">
+                        <h3>Manga Sumkasi</h3>
+                        <p>Qo'lda chizilgan dizayn</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="pants">
+                    <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Manga brüki" loading="lazy">
+                    <div class="gallery-overlay">
+                        <h3>Manga Brüki</h3>
+                        <p>Qulay va uslubli</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Mahsulot detallari modali -->
+        <div class="product-modal" id="product-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-tshirt"></i> MAHSULOT TAFSILOTLARI</h3>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="modal-body" id="modal-body">
+                    <!-- Mahsulot ma'lumotlari bu yerda yuklanadi -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Savat modali -->
+        <div class="cart-modal" id="cart-modal">
+            <div class="cart-content">
+                <div class="cart-header">
+                    <h3><i class="fas fa-shopping-cart"></i> SAVATINGIZ</h3>
+                    <button class="close-cart">&times;</button>
+                </div>
+                <div class="cart-items" id="cart-items">
+                    <!-- Savatdagi mahsulotlar bu yerda ko'rsatiladi -->
+                    <div class="empty-cart">
+                        <i class="fas fa-box-open"></i>
+                        <p>Savat hozircha bo'sh</p>
+                        <button class="manga-btn browse-btn" id="browse-products">MAHSULOTLARNI KO'RISH</button>
+                    </div>
+                </div>
+                <div class="cart-total">
+                    <strong>Jami:</strong> <span id="cart-total">0</span> so'm
+                </div>
+                <button class="manga-btn checkout-btn" id="checkout-btn">BUYURTMA BERISH</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="manga-footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h3>MANGA STYLE VINTAGE</h3>
+                <p>1900-yillar manga uslubi</p>
+                <div class="social-icons">
+                    <a href="#" class="social-icon"><i class="fab fa-telegram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>TEZ ALOQA</h4>
+                <a href="tel:+998901234567"><i class="fas fa-phone"></i> +998 90 123 45 67</a>
+                <a href="mailto:info@mangastyle.uz"><i class="fas fa-envelope"></i> info@mangastyle.uz</a>
+                <a href="#"><i class="fas fa-question-circle"></i> Savol-javob</a>
+                <a href="#"><i class="fas fa-shipping-fast"></i> Yetkazib berish</a>
+            </div>
+            <div class="footer-address">
+                <h4>MANZILIMIZ</h4>
+                <p><i class="fas fa-map-marker-alt"></i> Toshkent sh., Manga ko'chasi, 19</p>
+                <p><i class="fas fa-clock"></i> Ish vaqti: 9:00 - 20:00</p>
+                <p><i class="fas fa-truck"></i> Yetkazib berish: 1-3 kun</p>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            <p>&copy; 2024 MangaStyle Vintage. Barcha huquqlar himoyalangan.</p>
+            <p class="footer-note">Bu sayt 1900-yillar manga uslubi va vintage dizayniga bag'ishlangan</p>
+        </div>
+    </footer>
+
+    <!-- Yuqoriga chiqish tugmasi -->
+    <button class="scroll-top-btn" id="scroll-top-btn">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.1/lightgallery.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
